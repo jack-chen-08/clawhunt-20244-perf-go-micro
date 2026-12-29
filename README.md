@@ -69,7 +69,7 @@ python3 verify_sources.py
   id 形状 / 渠道白名单 / amount 边界 / 标签数上限 / 请求体上限 1 MiB / 拒绝计数。
 - 代价：`TestPerfPatternCompilesBudget`（二次请求后编译计数不增）、`TestPerfRuleEvalsBudget`
   （每条事件评估次数 ≤ 该渠道候选表长度）、`TestPerfLatencySoft`（2000 条事件 3 秒软闸）、
-  `TestConcurrentDeterministic`（并发 8 路判定结果一致）。
+  `TestConcurrentEvaluate`（并发 16 路判定结果一致）。
 
 ## 复现环境
 
