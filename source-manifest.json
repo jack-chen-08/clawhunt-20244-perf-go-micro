@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "project": "pid 20244 rulechk 风控规则命中服务（Go 微服务·性能优化）",
+  "note": "关键件来源台账；全量哈希见 evidence/SHA256SUMS.txt",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "sha256": "9f3492bcccfc8e989d616a87e8d92343cb591666ed6605a0479f1ef005b8eff8"
+    },
+    {
+      "path": "RUN_LOG.md",
+      "sha256": "e4ace7cc8e721ce38f41fd55084fee44a9f15efc6f00e33bc8158c8eb2c49f3e"
+    },
+    {
+      "path": "RIGHTS.md",
+      "sha256": "e7d83cee981a8124fc4ccf531b3ccbe28b652a29228806231930b55a633a188a"
+    },
+    {
+      "path": "SOURCES.md",
+      "sha256": "75d3fde1d88d44a15b2e94ab54ff3d309ff60b8108b670e52da0d94e824ab71d"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "sha256": "dc5229864e42e0dbaf554602262ea62fb30ea85e85c34c8a831ae8a86b39669e"
+    },
+    {
+      "path": "05_license/LICENSE.txt",
+      "sha256": "b591c35130fb6d24df06d2162f45b0632e10bf34c2e717fdab134a0363b413c4"
+    },
+    {
+      "path": "05_license/来源说明.md",
+      "sha256": "65cf320af9ca55a7b9edcc78a329d71f91657a22550bb86b581ec07dfbe6b9f2"
+    },
+    {
+      "path": "01_requirement/需求说明.md",
+      "sha256": "31bbfda7f0a0f8723d021cdf1081b07c01ad892909928bfa54dce4f1c5c5c392"
+    },
+    {
+      "path": "01_requirement/AC.md",
+      "sha256": "a6a71111fef1cbe9d6eb74267a0bf5dd8afa4d9e8019b1e825cbf210346013f9"
+    },
+    {
+      "path": "03_reference/internal/ruleset/engine.go",
+      "sha256": "16c931ca238e9241d52e5a1238926864b44848d94536a27edaffa0e6388b9662"
+    },
+    {
+      "path": "03_reference/internal/httpapi/handler.go",
+      "sha256": "f8d5de1f6bb48f6161dc0a9f927ad86b0b918f0508d4468ce27f9c2929b924da"
+    },
+    {
+      "path": "04_verifier/run_verifier.py",
+      "sha256": "a54c88c2ccdb08d4954e63fb304467dacb2d196bab6f4208239a840b8c9aae48"
+    },
+    {
+      "path": "04_verifier/rubric.md",
+      "sha256": "fe5a59add8c9055ee1b519462e6122e9b25f1a5a5932013f34c65746b2b7ed0d"
+    },
+    {
+      "path": "evidence/matrix_four_state.json",
+      "sha256": "2f0f80c497aa75cf4c5735a05df36fe859c49eae3088d73ff1f9ccd21cde1770"
+    }
+  ]
+}

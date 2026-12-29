@@ -1,0 +1,5 @@
+target=/home/ubuntuuser/work/b5/won/20244/pkg/mutants/m1
+go test exit=1
+passed=25 failed=1
+  FAIL TestPerfPatternCompilesBudget: --- FAIL: TestPerfPatternCompilesBudget (0.00s)
+exit=1

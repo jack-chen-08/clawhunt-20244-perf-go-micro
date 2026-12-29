@@ -1,0 +1,4 @@
+target=/home/ubuntuuser/work/b5/won/20244/pkg/03_reference
+go test exit=0
+passed=26 failed=0
+exit=0

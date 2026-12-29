@@ -1,0 +1,14 @@
+target=/home/ubuntuuser/work/b5/won/20244/pkg/02_starter
+go test exit=1
+passed=16 failed=10
+  FAIL TestBadJSON: --- FAIL: TestBadJSON (0.00s)
+  FAIL TestBadItemID: --- FAIL: TestBadItemID (0.00s)
+  FAIL TestBadChannel: --- FAIL: TestBadChannel (0.00s)
+  FAIL TestBadAmount: --- FAIL: TestBadAmount (0.00s)
+  FAIL TestTooManyTags: --- FAIL: TestTooManyTags (0.00s)
+  FAIL TestPerfPatternCompilesBudget: --- FAIL: TestPerfPatternCompilesBudget (0.01s)
+  FAIL TestPerfRuleEvalsBudget: --- FAIL: TestPerfRuleEvalsBudget (0.01s)
+  FAIL TestBodyTooLarge: --- FAIL: TestBodyTooLarge (0.01s)
+  FAIL TestTooManyItems: --- FAIL: TestTooManyItems (0.01s)
+  FAIL TestRejectedCounter: --- FAIL: TestRejectedCounter (0.00s)
+exit=1

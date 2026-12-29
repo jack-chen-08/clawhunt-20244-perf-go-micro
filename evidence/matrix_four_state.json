@@ -1,0 +1,72 @@
+{
+ "kit": "/home/ubuntuuser/work/b5/won/20244/pkg",
+ "all_matched": true,
+ "rows": [
+  {
+   "case": "02_starter",
+   "want": "fail",
+   "verdict": "fail",
+   "ok": true,
+   "passed": 16,
+   "failed": 10,
+   "failed_cases": [
+    "TestBadJSON",
+    "TestBadItemID",
+    "TestBadChannel",
+    "TestBadAmount",
+    "TestTooManyTags",
+    "TestPerfPatternCompilesBudget"
+   ],
+   "note": "初始工程：功能与性能缺口都在，应被 verifier 判红"
+  },
+  {
+   "case": "03_reference",
+   "want": "pass",
+   "verdict": "pass",
+   "ok": true,
+   "passed": 26,
+   "failed": 0,
+   "failed_cases": [],
+   "note": "参考解：全绿"
+  },
+  {
+   "case": "variants/alt_1",
+   "want": "pass",
+   "verdict": "pass",
+   "ok": true,
+   "passed": 26,
+   "failed": 0,
+   "failed_cases": [],
+   "note": "另一套正确实现（换索引结构、换读体方式、手写校验）：全绿"
+  },
+  {
+   "case": "mutants/m1",
+   "want": "fail",
+   "verdict": "fail",
+   "ok": true,
+   "passed": 25,
+   "failed": 1,
+   "failed_cases": [
+    "TestPerfPatternCompilesBudget"
+   ],
+   "note": "变异体 1：热路径逐条重编译模式，语义不变但性能预算崩"
+  },
+  {
+   "case": "mutants/m2",
+   "want": "fail",
+   "verdict": "fail",
+   "ok": true,
+   "passed": 18,
+   "failed": 8,
+   "failed_cases": [
+    "TestPriorityOrder",
+    "TestResultsOrderPreserved",
+    "TestOracleBatch",
+    "TestTagPrefixEffect",
+    "TestPatternEffect",
+    "TestAmountBoundary"
+   ],
+   "note": "变异体 2：渠道候选表合并后未重排优先级，命中结果错"
+  }
+ ]
+}

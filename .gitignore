@@ -1,0 +1,14 @@
+# 构建与缓存
+.git/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.bin
+*.out
+*.test
+.DS_Store
+
+# 工具产物
+/evidence/tmp/
+/04_verifier/tmp/

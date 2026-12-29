@@ -1,0 +1,18 @@
+== GET /v1/healthz ==
+{"ok":true}
+
+[status=200]
+== POST /v1/evaluate（3 条事件）==
+{"results":[{"id":"I-150","rule":"R-003","decision":"allow","priority":998},{"id":"I-777","rule":"","decision":"allow","priority":0},{"id":"I-4050","rule":"R-005","decision":"allow","priority":996}],"count":3}
+
+[status=200]
+== POST /v1/evaluate（非法：空批）==
+{"error":"EMPTY_BATCH"}
+
+[status=400]
+== GET /v1/stats ==
+{"pattern_compiles":6,"rule_evals":44,"requests":2,"items":3,"rejected":1}
+
+[status=200]
+== 服务日志（前 5 行）==
+2026/12/29 17:14:13 rulechk listening addr=127.0.0.1:18344 rules=200

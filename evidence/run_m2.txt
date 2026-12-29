@@ -1,0 +1,12 @@
+target=/home/ubuntuuser/work/b5/won/20244/pkg/mutants/m2
+go test exit=1
+passed=18 failed=8
+  FAIL TestPriorityOrder: --- FAIL: TestPriorityOrder (0.00s)
+  FAIL TestResultsOrderPreserved: --- FAIL: TestResultsOrderPreserved (0.00s)
+  FAIL TestOracleBatch: --- FAIL: TestOracleBatch (0.00s)
+  FAIL TestTagPrefixEffect: --- FAIL: TestTagPrefixEffect (0.00s)
+  FAIL TestPatternEffect: --- FAIL: TestPatternEffect (0.00s)
+  FAIL TestAmountBoundary: --- FAIL: TestAmountBoundary (0.00s)
+  FAIL TestPerfPatternCompilesBudget: --- FAIL: TestPerfPatternCompilesBudget (0.00s)
+  FAIL TestPerfRuleEvalsBudget: --- FAIL: TestPerfRuleEvalsBudget (0.00s)
+exit=1
