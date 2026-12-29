@@ -115,7 +115,7 @@ func TestBadItemID(t *testing.T) {
 	x := newHarness(t)
 	bad := []string{"", "X-001", "I-", "I-1234567", "i-001", "I001", "I-0a1"}
 	for _, id := range bad {
-		rec := x.post(batchBody([]Item{{ID: id, Amount: 5000, Channel: "wallet"}}))
+		rec := x.post(batchBody([]Item{Item{ID: id, Amount: 5000, Channel: "wallet"}}))
 		if rec.Code != http.StatusBadRequest {
 			t.Fatalf("非法 id %q 期望 400，实际 %d", id, rec.Code)
 		}
@@ -136,7 +136,7 @@ func TestBadItemID(t *testing.T) {
 func TestBadChannel(t *testing.T) {
 	x := newHarness(t)
 	for _, ch := range []string{"", "paypal", "WALLET", "wallet2"} {
-		rec := x.post(batchBody([]Item{{ID: "I-001", Amount: 5000, Channel: ch}}))
+		rec := x.post(batchBody([]Item{Item{ID: "I-001", Amount: 5000, Channel: ch}}))
 		if rec.Code != http.StatusBadRequest {
 			t.Fatalf("非法渠道 %q 期望 400，实际 %d", ch, rec.Code)
 		}
@@ -149,7 +149,7 @@ func TestBadChannel(t *testing.T) {
 func TestBadAmount(t *testing.T) {
 	x := newHarness(t)
 	for _, amt := range []int{0, -1, -5000, 100000001, 200000000} {
-		rec := x.post(batchBody([]Item{{ID: "I-001", Amount: amt, Channel: "wallet"}}))
+		rec := x.post(batchBody([]Item{Item{ID: "I-001", Amount: amt, Channel: "wallet"}}))
 		if rec.Code != http.StatusBadRequest {
 			t.Fatalf("非法金额 %d 期望 400，实际 %d", amt, rec.Code)
 		}
@@ -158,7 +158,7 @@ func TestBadAmount(t *testing.T) {
 		}
 	}
 	// 边界值合法。
-	rec := x.post(batchBody([]Item{{ID: "I-001", Amount: 100000000, Channel: "wallet"}}))
+	rec := x.post(batchBody([]Item{Item{ID: "I-001", Amount: 100000000, Channel: "wallet"}}))
 	if rec.Code != http.StatusOK {
 		t.Fatalf("金额取上限 100000000 期望 200，实际 %d", rec.Code)
 	}
@@ -167,14 +167,14 @@ func TestBadAmount(t *testing.T) {
 func TestTooManyTags(t *testing.T) {
 	x := newHarness(t)
 	six := []string{"a", "b", "c", "d", "e", "f"}
-	rec := x.post(batchBody([]Item{{ID: "I-001", Amount: 5000, Channel: "wallet", Tags: six}}))
+	rec := x.post(batchBody([]Item{Item{ID: "I-001", Amount: 5000, Channel: "wallet", Tags: six}}))
 	if rec.Code != http.StatusBadRequest {
 		t.Fatalf("6 个标签期望 400，实际 %d", rec.Code)
 	}
 	if code := errCode(t, rec); code != "BAD_TAGS" {
 		t.Fatalf("错误码期望 BAD_TAGS，实际 %q", code)
 	}
-	rec = x.post(batchBody([]Item{{ID: "I-001", Amount: 5000, Channel: "wallet", Tags: six[:5]}}))
+	rec = x.post(batchBody([]Item{Item{ID: "I-001", Amount: 5000, Channel: "wallet", Tags: six[:5]}}))
 	if rec.Code != http.StatusOK {
 		t.Fatalf("5 个标签期望 200，实际 %d", rec.Code)
 	}
@@ -182,7 +182,7 @@ func TestTooManyTags(t *testing.T) {
 
 func TestNoMatchDefault(t *testing.T) {
 	x := newHarness(t)
-	items := []Item{{ID: "I-777", Amount: 1, Channel: "wallet", Tags: []string{}}}
+	items := []Item{Item{ID: "I-777", Amount: 1, Channel: "wallet", Tags: []string{}}}
 	got := x.mustEvaluate(items)
 	if got.Count != 1 || len(got.Results) != 1 {
 		t.Fatalf("count/长度期望 1，实际 count=%d len=%d", got.Count, len(got.Results))
@@ -251,8 +251,8 @@ func TestOracleBatch(t *testing.T) {
 
 func TestTagPrefixEffect(t *testing.T) {
 	x := newHarness(t)
-	withTag := []Item{{ID: "I-777", Amount: 20000, Channel: "wallet", Tags: []string{"new-user"}}}
-	without := []Item{{ID: "I-777", Amount: 20000, Channel: "wallet", Tags: []string{}}}
+	withTag := []Item{Item{ID: "I-777", Amount: 20000, Channel: "wallet", Tags: []string{"new-user"}}}
+	without := []Item{Item{ID: "I-777", Amount: 20000, Channel: "wallet", Tags: []string{}}}
 	a := x.mustEvaluate(withTag)
 	b := x.mustEvaluate(without)
 	x.assertOracle(withTag, a.Results)
